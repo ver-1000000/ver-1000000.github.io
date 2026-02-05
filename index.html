@@ -42,27 +42,153 @@
         font-family:
           "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
         color: var(--ink);
+        background: var(--bg);
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      .bg-haze {
+        position: fixed;
+        inset: -25% -10%;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .bg-haze__layer {
+        position: absolute;
+        inset: 0;
+        mix-blend-mode: screen;
+        animation: haze-breathe 18s ease-in-out infinite;
+      }
+
+      .bg-haze__layer--a {
         background:
           radial-gradient(
-              1600px 1100px at 20% 10%,
-              rgba(83, 164, 255, 0.22),
+              1800px 1200px at 20% 10%,
+              rgba(83, 164, 255, 0.5),
               transparent 70%
             )
             no-repeat,
           radial-gradient(
-              1600px 1100px at 80% 15%,
-              rgba(255, 159, 67, 0.2),
+              1800px 1200px at 80% 15%,
+              rgba(255, 159, 67, 0.28),
               transparent 70%
             )
             no-repeat,
           radial-gradient(
-              1600px 1100px at 30% 90%,
-              rgba(167, 139, 250, 0.18),
+              1800px 1200px at 30% 90%,
+              rgba(167, 139, 250, 0.34),
               transparent 70%
             )
+            no-repeat;
+        animation-duration: 16s;
+      }
+
+      .bg-haze__layer--b {
+        background:
+          radial-gradient(
+              2000px 1400px at 10% 20%,
+              rgba(83, 164, 255, 0.32),
+              transparent 72%
+            )
             no-repeat,
-          var(--bg);
-        min-height: 100vh;
+          radial-gradient(
+              2000px 1400px at 90% 25%,
+              rgba(255, 159, 67, 0.22),
+              transparent 72%
+            )
+            no-repeat,
+          radial-gradient(
+              2000px 1400px at 35% 85%,
+              rgba(167, 139, 250, 0.26),
+              transparent 72%
+            )
+            no-repeat;
+        animation-duration: 23s;
+        animation-delay: -6s;
+      }
+
+      .bg-haze__layer--c {
+        background: radial-gradient(
+            1600px 1200px at 80% 88%,
+            rgba(255, 122, 192, 0.28),
+            transparent 72%
+          )
+          no-repeat;
+        animation-duration: 20s;
+        animation-delay: -11s;
+      }
+
+      .contours {
+        position: fixed;
+        inset: -20% -10%;
+        z-index: 1;
+        pointer-events: none;
+        opacity: 0.85;
+        mix-blend-mode: color-dodge;
+      }
+
+      .contours object {
+        width: 120%;
+        height: 120%;
+        display: block;
+      }
+
+      @supports (animation-timeline: scroll()) {
+        .bg-haze {
+          animation: haze-parallax linear both;
+          animation-timeline: scroll();
+          animation-range: 0 100%;
+        }
+
+        .contours {
+          animation: contour-parallax linear both;
+          animation-timeline: scroll();
+          animation-range: 0 100%;
+        }
+      }
+
+      @keyframes haze-breathe {
+        0% {
+          transform: scale(1);
+          opacity: 0.7;
+        }
+        50% {
+          transform: scale(1.12);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1);
+          opacity: 0.8;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .bg-haze__layer,
+        .contours,
+        .card {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      @keyframes haze-parallax {
+        0% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+        100% {
+          transform: translate3d(0, -4%, 0) scale(1.04);
+        }
+      }
+
+      @keyframes contour-parallax {
+        0% {
+          transform: translate3d(0, 0, 0);
+        }
+        100% {
+          transform: translate3d(0, -6%, 0);
+        }
       }
 
       a {
@@ -81,6 +207,8 @@
         padding: 56px 24px 80px;
         display: grid;
         gap: 32px;
+        position: relative;
+        z-index: 2;
       }
 
       .hero {
@@ -118,9 +246,12 @@
       .card {
         background: var(--card);
         border-radius: 20px;
-        border: 1px solid var(--line);
+        border: 1px solid rgba(237, 242, 255, 0.24);
         padding: 18px 20px;
-        box-shadow: var(--shadow);
+        box-shadow:
+          var(--shadow),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(4px);
         display: grid;
         gap: 12px;
         min-height: 180px;
@@ -144,7 +275,7 @@
         filter: grayscale(55%);
       }
 
-      .card[data-status="wip"] .badge {
+      .card[data-status="wip"] .label {
         color: #f6c06f;
         border-color: rgba(246, 192, 111, 0.5);
       }
@@ -196,13 +327,12 @@
         font-weight: 600;
       }
 
-      .badge {
+      .label {
         display: inline-flex;
         align-items: center;
         gap: 8px;
         padding: 6px 12px;
         border-radius: 999px;
-        border: 1px solid var(--line);
         background: rgba(21, 31, 52, 0.7);
         font-size: 0.8rem;
         color: var(--ink-soft);
@@ -292,19 +422,25 @@
     </style>
   </head>
   <body>
+    <div class="bg-haze" aria-hidden="true">
+      <div class="bg-haze__layer bg-haze__layer--a"></div>
+      <div class="bg-haze__layer bg-haze__layer--b"></div>
+      <div class="bg-haze__layer bg-haze__layer--c"></div>
+    </div>
+    <div class="contours" aria-hidden="true">
+      <object data="assets/contours.svg" type="image/svg+xml"></object>
+    </div>
     <main class="page">
       <section class="hero">
         <h1>ver-1000000 / Works</h1>
         <div class="hero-links">
           <a href="https://ver-1000000.github.io/">ver-1000000.github.io</a>
           <a href="https://github.com/ver-1000000">GitHub</a>
-          <a href="https://ver1000000.com/">Portfolio</a>
-          <a href="https://twitter.com/Ver1000000000">X</a>
         </div>
       </section>
 
       <section class="bento">
-        <article class="card accent-b" data-has-image="true" data-span="8">
+        <article class="card accent-b" data-span="8">
           <div class="eyebrow">Public Service</div>
           <div class="thumb">
             <img
@@ -319,10 +455,10 @@
             <a class="link" href="https://ver1000000.com/works">Works</a>
             <a class="link" href="https://ver1000000.com/contact">Contact</a>
           </div>
-          <div class="badge">Portfolio</div>
+          <div class="label">Portfolio</div>
         </article>
 
-        <article class="card accent-c" data-has-image="true" data-span="4">
+        <article class="card accent-c" data-span="4">
           <div class="eyebrow">Public Service</div>
           <div class="thumb">
             <img
@@ -333,14 +469,14 @@
           <h3>Resize Studio | 一括画像リサイズ</h3>
           <p>ブラウザ内で完結する一括画像リサイズツール</p>
           <div class="links">
-            <a class="link" href="https://ver-1000000.github.io/resize-studio/"
-              >Visit</a
-            >
+            <a class="link" href="https://ver-1000000.github.io/resize-studio/">
+              Visit
+            </a>
           </div>
-          <div class="badge">Utility</div>
+          <div class="label">Utility</div>
         </article>
 
-        <article class="card accent-c" data-has-image="true" data-span="5">
+        <article class="card accent-c" data-span="5">
           <div class="eyebrow">Public Repository</div>
           <div class="thumb">
             <img
@@ -351,17 +487,17 @@
           <h3>Mangankyo | 万顔鏡</h3>
           <p>Mangankyo is faceidoscope</p>
           <div class="links">
-            <a class="link" href="https://github.com/ver-1000000/mangankyo"
-              >GitHub</a
-            >
-            <a class="link" href="https://ver-1000000.github.io/mangankyo/"
-              >Visit</a
-            >
+            <a class="link" href="https://github.com/ver-1000000/mangankyo">
+              GitHub
+            </a>
+            <a class="link" href="https://ver-1000000.github.io/mangankyo/">
+              Visit
+            </a>
           </div>
-          <div class="badge">Experiment</div>
+          <div class="label">Experiment</div>
         </article>
 
-        <article class="card accent-a" data-has-image="true" data-span="7">
+        <article class="card accent-a" data-span="7">
           <div class="eyebrow">Public Repository</div>
           <div class="thumb">
             <img
@@ -372,14 +508,14 @@
           <h3>butler.ai</h3>
           <p>AIパワーをまとった Discord 上の執事プロジェクト</p>
           <div class="links">
-            <a class="link" href="https://github.com/ver-1000000/butler.ai"
-              >GitHub</a
-            >
+            <a class="link" href="https://github.com/ver-1000000/butler.ai">
+              GitHub
+            </a>
           </div>
-          <div class="badge">Discord / AI</div>
+          <div class="label">Discord / AI</div>
         </article>
 
-        <article class="card accent-b" data-has-image="true" data-span="6">
+        <article class="card accent-b" data-span="6">
           <div class="eyebrow">Public Service</div>
           <div class="thumb">
             <img
@@ -395,13 +531,14 @@
             <a
               class="link"
               href="https://pokemon-sandwich-recipes.ver1000000.com/"
-              >Visit</a
             >
+              Visit
+            </a>
           </div>
-          <div class="badge">Game</div>
+          <div class="label">Game</div>
         </article>
 
-        <article class="card accent-a" data-has-image="true" data-span="3">
+        <article class="card accent-a" data-span="3">
           <div class="eyebrow">Public Repository</div>
           <div class="thumb">
             <img
@@ -415,16 +552,17 @@
             <a
               class="link"
               href="https://github.com/ver-1000000/caption-converter"
-              >GitHub</a
             >
-            <a class="link" href="https://caption-converter.ver1000000.com/"
-              >Visit</a
-            >
+              GitHub
+            </a>
+            <a class="link" href="https://caption-converter.ver1000000.com/">
+              Visit
+            </a>
           </div>
-          <div class="badge">WebVTT</div>
+          <div class="label">WebVTT</div>
         </article>
 
-        <article class="card accent-a" data-has-image="true" data-span="3">
+        <article class="card accent-a" data-span="3">
           <div class="eyebrow">Public Service</div>
           <div class="thumb">
             <img
@@ -435,19 +573,20 @@
           <h3>Video Captioner - 『動画じま君』</h3>
           <p>動画にテロップを付ける最適な方法を提供</p>
           <div class="links">
-            <a class="link" href="https://video-captioner.ver1000000.com/"
-              >Visit</a
-            >
+            <a class="link" href="https://video-captioner.ver1000000.com/">
+              Visit
+            </a>
             <a
               class="link"
               href="https://github.com/ver-1000000/video-captioner-issues"
-              >Support</a
             >
+              Support
+            </a>
           </div>
-          <div class="badge">Caption</div>
+          <div class="label">Caption</div>
         </article>
 
-        <article class="card accent-c" data-has-image="true" data-span="2">
+        <article class="card accent-c" data-span="2">
           <div class="eyebrow">Public Repository</div>
           <div class="thumb">
             <img
@@ -458,17 +597,17 @@
           <h3>朱猪わらい</h3>
           <p>朱猪わらいのためのコンテンツ/プロジェクト</p>
           <div class="links">
-            <a class="link" href="https://github.com/ver-1000000/akaino-warai"
-              >GitHub</a
-            >
-            <a class="link" href="https://ver-1000000.github.io/akaino-warai/"
-              >Visit</a
-            >
+            <a class="link" href="https://github.com/ver-1000000/akaino-warai">
+              GitHub
+            </a>
+            <a class="link" href="https://ver-1000000.github.io/akaino-warai/">
+              Visit
+            </a>
           </div>
-          <div class="badge">Creative</div>
+          <div class="label">Creative</div>
         </article>
 
-        <article class="card accent-c" data-has-image="true" data-span="3">
+        <article class="card accent-c" data-span="3">
           <div class="eyebrow">Public Repository</div>
           <div class="thumb">
             <img
@@ -482,18 +621,20 @@
             <a
               class="link"
               href="https://github.com/ver-1000000/angular-advent-calendar-2023"
-              >GitHub</a
             >
+              GitHub
+            </a>
             <a
               class="link"
               href="https://ver-1000000.github.io/angular-advent-calendar-2023/"
-              >Visit</a
             >
+              Visit
+            </a>
           </div>
-          <div class="badge">Angular</div>
+          <div class="label">Angular</div>
         </article>
 
-        <article class="card accent-b" data-has-image="true" data-span="3">
+        <article class="card accent-b" data-span="3">
           <div class="eyebrow">Public Repository</div>
           <div class="thumb">
             <img
@@ -507,18 +648,20 @@
             <a
               class="link"
               href="https://github.com/ver-1000000/angular-advent-calendar-2024"
-              >GitHub</a
             >
+              GitHub
+            </a>
             <a
               class="link"
               href="https://ver-1000000.github.io/angular-advent-calendar-2024/"
-              >Visit</a
             >
+              Visit
+            </a>
           </div>
-          <div class="badge">Angular</div>
+          <div class="label">Angular</div>
         </article>
 
-        <article class="card accent-c" data-has-image="true" data-span="2">
+        <article class="card accent-c" data-span="2">
           <div class="eyebrow">Public Repository</div>
           <div class="thumb">
             <img
@@ -529,17 +672,17 @@
           <h3>Draggable Pie</h3>
           <p>Draggable SVG Pie charts library for TypeScript</p>
           <div class="links">
-            <a class="link" href="https://github.com/ver-1000000/draggable-pie"
-              >GitHub</a
-            >
-            <a class="link" href="https://ver-1000000.github.io/draggable-pie/"
-              >Visit</a
-            >
+            <a class="link" href="https://github.com/ver-1000000/draggable-pie">
+              GitHub
+            </a>
+            <a class="link" href="https://ver-1000000.github.io/draggable-pie/">
+              Visit
+            </a>
           </div>
-          <div class="badge">Library</div>
+          <div class="label">Library</div>
         </article>
 
-        <article class="card accent-a" data-has-image="true" data-span="2">
+        <article class="card accent-a" data-span="2">
           <div class="eyebrow">Public Repository</div>
           <div class="thumb">
             <img
@@ -553,23 +696,20 @@
             <a
               class="link"
               href="https://github.com/ver-1000000/svg-percentage-donut-chart"
-              >GitHub</a
             >
+              GitHub
+            </a>
             <a
               class="link"
               href="https://ver-1000000.github.io/svg-percentage-donut-chart/index.html"
-              >Visit</a
             >
+              Visit
+            </a>
           </div>
-          <div class="badge">SVG</div>
+          <div class="label">SVG</div>
         </article>
 
-        <article
-          class="card accent-a"
-          data-has-image="true"
-          data-status="wip"
-          data-span="4"
-        >
+        <article class="card accent-a" data-status="wip" data-span="4">
           <div class="eyebrow">Public Repository</div>
           <div class="thumb">
             <img
@@ -580,22 +720,17 @@
           <h3>フーガンシ</h3>
           <p>嗚呼、夢にまで見た方眼紙が今此処に！</p>
           <div class="links">
-            <a class="link" href="https://github.com/ver-1000000/hoo-gan-shi"
-              >GitHub</a
-            >
-            <a class="link" href="https://ver-1000000.github.io/hoo-gan-shi/"
-              >Visit</a
-            >
+            <a class="link" href="https://github.com/ver-1000000/hoo-gan-shi">
+              GitHub
+            </a>
+            <a class="link" href="https://ver-1000000.github.io/hoo-gan-shi/">
+              Visit
+            </a>
           </div>
-          <div class="badge">WIP</div>
+          <div class="label">WIP</div>
         </article>
 
-        <article
-          class="card accent-b"
-          data-has-image="true"
-          data-status="wip"
-          data-span="4"
-        >
+        <article class="card accent-b" data-status="wip" data-span="4">
           <div class="eyebrow">Public Repository</div>
           <div class="thumb">
             <img
@@ -606,22 +741,17 @@
           <h3>TAKIBI</h3>
           <p>Fire humanity interaction</p>
           <div class="links">
-            <a class="link" href="https://github.com/ver-1000000/takibi"
-              >GitHub</a
-            >
-            <a class="link" href="https://ver-1000000.github.io/takibi/"
-              >Visit</a
-            >
+            <a class="link" href="https://github.com/ver-1000000/takibi">
+              GitHub
+            </a>
+            <a class="link" href="https://ver-1000000.github.io/takibi/">
+              Visit
+            </a>
           </div>
-          <div class="badge">WIP</div>
+          <div class="label">WIP</div>
         </article>
 
-        <article
-          class="card accent-b"
-          data-has-image="true"
-          data-status="wip"
-          data-span="4"
-        >
+        <article class="card accent-b" data-status="wip" data-span="4">
           <div class="eyebrow">Public Repository</div>
           <div class="thumb">
             <img
@@ -632,14 +762,14 @@
           <h3>Virtual Orgel</h3>
           <p>音は記憶、記憶は仮想</p>
           <div class="links">
-            <a class="link" href="https://github.com/ver-1000000/virtual-orgel"
-              >GitHub</a
-            >
-            <a class="link" href="https://ver-1000000.github.io/virtual-orgel/"
-              >Visit</a
-            >
+            <a class="link" href="https://github.com/ver-1000000/virtual-orgel">
+              GitHub
+            </a>
+            <a class="link" href="https://ver-1000000.github.io/virtual-orgel/">
+              Visit
+            </a>
           </div>
-          <div class="badge">WIP</div>
+          <div class="label">WIP</div>
         </article>
       </section>
 

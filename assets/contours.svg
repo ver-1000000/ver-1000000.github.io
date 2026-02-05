@@ -1,0 +1,194 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="1600"
+  height="1000"
+  viewBox="0 0 1600 1000"
+  fill="none"
+  preserveAspectRatio="xMidYMid slice"
+>
+  <defs>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3.6" result="blur" />
+      <feColorMatrix
+        in="blur"
+        type="matrix"
+        values="
+          1 0 0 0 0
+          0 1 0 0 0
+          0 0 1 0 0
+          0 0 0 1.4 0"
+        result="glow"
+      />
+      <feMerge>
+        <feMergeNode in="glow" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <style>
+    .line {
+      stroke: rgba(255, 255, 255, 0.5);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+      fill: none;
+      filter: url(#glow) drop-shadow(0 0 14px rgba(107, 220, 255, 0.7));
+      animation: line-drift 18s ease-in-out infinite;
+    }
+
+    .line-2 {
+      stroke: rgba(167, 232, 255, 0.55);
+      animation-duration: 22s;
+      animation-delay: -4s;
+    }
+
+    .line-3 {
+      stroke: rgba(203, 187, 255, 0.5);
+      animation-duration: 20s;
+      animation-delay: -8s;
+    }
+
+    .line-4 {
+      stroke: rgba(255, 255, 255, 0.45);
+      animation-duration: 26s;
+      animation-delay: -12s;
+    }
+
+    .line-5 {
+      stroke: rgba(173, 236, 255, 0.48);
+      animation-duration: 24s;
+      animation-delay: -10s;
+    }
+
+    .line-6 {
+      stroke: rgba(255, 255, 255, 0.42);
+      animation-duration: 28s;
+      animation-delay: -14s;
+    }
+
+    .line-7 {
+      stroke: rgba(185, 238, 255, 0.5);
+      animation-duration: 21s;
+      animation-delay: -6s;
+    }
+
+    @keyframes line-drift {
+      0% {
+        transform: translate3d(-2%, 1.2%, 0) rotate(0deg);
+        opacity: 0.3;
+      }
+      50% {
+        transform: translate3d(2.6%, -1.8%, 0) rotate(1deg);
+        opacity: 0.85;
+      }
+      100% {
+        transform: translate3d(-1.4%, 1.8%, 0) rotate(-0.6deg);
+        opacity: 0.45;
+      }
+    }
+  </style>
+
+  <path
+    class="line line-1"
+    d="M-200 40 C40 120 240 260 520 240 C820 220 1080 120 1360 80 C1620 40 1820 140 2060 180"
+  >
+    <animate
+      attributeName="d"
+      dur="16s"
+      repeatCount="indefinite"
+      values="
+      M-200 40 C40 120 240 260 520 240 C820 220 1080 120 1360 80 C1620 40 1820 140 2060 180;
+      M-220 80 C20 160 260 300 540 280 C840 260 1100 160 1380 120 C1640 80 1840 160 2060 220;
+      M-200 40 C40 120 240 260 520 240 C820 220 1080 120 1360 80 C1620 40 1820 140 2060 180"
+    />
+  </path>
+
+  <path
+    class="line line-2"
+    d="M-240 220 C0 280 240 420 520 440 C820 460 1120 380 1400 320 C1660 260 1840 300 2080 380"
+  >
+    <animate
+      attributeName="d"
+      dur="18s"
+      repeatCount="indefinite"
+      values="
+      M-240 220 C0 280 240 420 520 440 C820 460 1120 380 1400 320 C1660 260 1840 300 2080 380;
+      M-260 260 C-20 320 260 460 540 480 C840 500 1140 420 1420 360 C1680 300 1860 320 2080 420;
+      M-240 220 C0 280 240 420 520 440 C820 460 1120 380 1400 320 C1660 260 1840 300 2080 380"
+    />
+  </path>
+
+  <path
+    class="line line-3"
+    d="M-280 360 C-40 260 260 360 560 400 C860 440 1160 520 1460 560 C1700 600 1860 520 2100 460"
+  >
+    <animate
+      attributeName="d"
+      dur="20s"
+      repeatCount="indefinite"
+      values="
+      M-280 360 C-40 260 260 360 560 400 C860 440 1160 520 1460 560 C1700 600 1860 520 2100 460;
+      M-300 400 C-60 300 240 400 540 440 C840 480 1140 560 1440 600 C1680 640 1840 560 2100 500;
+      M-280 360 C-40 260 260 360 560 400 C860 440 1160 520 1460 560 C1700 600 1860 520 2100 460"
+    />
+  </path>
+
+  <path
+    class="line line-4"
+    d="M-220 560 C40 460 360 500 640 520 C940 540 1220 620 1500 700 C1720 760 1900 740 2120 680"
+  >
+    <animate
+      attributeName="d"
+      dur="22s"
+      repeatCount="indefinite"
+      values="
+      M-220 560 C40 460 360 500 640 520 C940 540 1220 620 1500 700 C1720 760 1900 740 2120 680;
+      M-240 600 C20 500 340 540 620 560 C920 580 1200 660 1480 740 C1700 800 1880 780 2120 720;
+      M-220 560 C40 460 360 500 640 520 C940 540 1220 620 1500 700 C1720 760 1900 740 2120 680"
+    />
+  </path>
+
+  <path
+    class="line line-5"
+    d="M-200 760 C40 720 360 720 680 700 C1000 680 1260 600 1540 620 C1780 640 1980 720 2180 820"
+  >
+    <animate
+      attributeName="d"
+      dur="24s"
+      repeatCount="indefinite"
+      values="
+      M-200 760 C40 720 360 720 680 700 C1000 680 1260 600 1540 620 C1780 640 1980 720 2180 820;
+      M-220 800 C20 760 340 760 660 740 C980 720 1240 640 1520 660 C1760 680 1960 760 2180 860;
+      M-200 760 C40 720 360 720 680 700 C1000 680 1260 600 1540 620 C1780 640 1980 720 2180 820"
+    />
+  </path>
+
+  <path
+    class="line line-6"
+    d="M-320 120 C-80 280 160 240 420 320 C700 400 1000 260 1280 320 C1540 380 1780 420 2060 500"
+  >
+    <animate
+      attributeName="d"
+      dur="17s"
+      repeatCount="indefinite"
+      values="
+      M-320 120 C-80 280 160 240 420 320 C700 400 1000 260 1280 320 C1540 380 1780 420 2060 500;
+      M-340 160 C-100 320 140 280 400 360 C680 440 980 300 1260 360 C1520 420 1760 460 2060 540;
+      M-320 120 C-80 280 160 240 420 320 C700 400 1000 260 1280 320 C1540 380 1780 420 2060 500"
+    />
+  </path>
+
+  <path
+    class="line line-7"
+    d="M-300 320 C-20 260 220 420 520 480 C820 540 1080 620 1360 600 C1600 580 1820 520 2060 520"
+  >
+    <animate
+      attributeName="d"
+      dur="19s"
+      repeatCount="indefinite"
+      values="
+      M-300 320 C-20 260 220 420 520 480 C820 540 1080 620 1360 600 C1600 580 1820 520 2060 520;
+      M-320 360 C-40 300 200 460 500 520 C800 580 1060 660 1340 640 C1580 620 1800 560 2060 560;
+      M-300 320 C-20 260 220 420 520 480 C820 540 1080 620 1360 600 C1600 580 1820 520 2060 520"
+    />
+  </path>
+</svg>
